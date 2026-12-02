@@ -90,10 +90,13 @@ function handleScreens(now) {
   if (input.consumeKey('r') && (world.screen === SCREEN_RACE || world.screen === SCREEN_PAUSE)) {
     world.startRace();
   }
-  if (input.consumeKey('enter') && world.screen === SCREEN_FINISH) {
+  // Check the screen BEFORE consuming the key: consuming first would eat
+  // the keypress on every other screen (Enter must still start a race
+  // from the title screen below).
+  if (world.screen === SCREEN_FINISH && input.consumeKey('enter')) {
     world.startRace();
   }
-  if (input.consumeKey('t') && world.screen === SCREEN_FINISH) {
+  if (world.screen === SCREEN_FINISH && input.consumeKey('t')) {
     world.setTrack(world.track.def.id);
   }
   if (input.consumeKey('m')) {
