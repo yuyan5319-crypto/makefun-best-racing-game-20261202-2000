@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Circuit — a top-down arcade racer</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #10141a;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, sans-serif;
+  }
+  #wrap {
+    width: min(1280px, 100vw, 160vh);
+    aspect-ratio: 1280 / 800;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #3f7a3a;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game"></canvas></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
